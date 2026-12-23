@@ -10,7 +10,7 @@ Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok 3).
 | Anggota | Peran Scrum | Tugas | Hasil yang Dikerjakan |
 | :--- | :--- | :--- | :--- |
 | Akmal Ilham Hananto | Product Owner | Katalog & Detail Event | Halaman utama, daftar konser, dan informasi kategori tiket |
-| Nauf Al Azhar | Scrum Master | Pratinjau View Kursi (360°) | Fitur pratinjau tampilan panggung dari masing-masing kategori kursi/tribun |
+| Nauf Al Azhar | Scrum Master | Pratinjau View Kursi | Fitur pratinjau tampilan panggung dari masing-masing kategori kursi/tribun |
 | Risma Safinatun Naja | Developer | Mode War Tiket & Checkout | Sistem antrean nomor urut, *seat lock* 10 menit, dan pembayaran |
 | Herman Maulana | Developer | Manajemen E-Ticket | Halaman riwayat pesanan, status transaksi, dan penerbitan e-ticket |
 
