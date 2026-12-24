@@ -13,8 +13,9 @@
     <a class="logo" href="{{ route('home') }}"><i>▤</i>TIKETIN</a><span class="mut sm" style="margin:2px 0 0 46px">Admin Panel</span>
     <nav>
       @foreach ([null => 'Dashboard', 'event' => 'Kelola Event', 'penyelenggara' => 'Data Penyelenggara', 'kuota' => 'Kategori dan Kuota Tiket', 'transaksi' => 'Transaksi', 'pengguna' => 'Data Pengguna', 'laporan' => 'Laporan Penjualan'] as $k => $l)
-        <a href="{{ route('admin', $k) }}" class="{{ ($section ?? null) === $k ? 'on' : '' }}">{{ $l }}</a>
+        <a href="{{ route('admin', $k) }}" class="{{ request()->routeIs('admin') && ($section ?? null) == $k ? 'on' : '' }}">{{ $l }}</a>
       @endforeach
+      <a href="{{ route('admin.partnership') }}" class="{{ request()->routeIs('admin.partnership*') ? 'on' : '' }}">Pengajuan Kerja Sama</a>
     </nav>
     <a href="{{ route('home') }}" class="mut" style="padding:10px 14px">← Keluar ke situs</a>
   </aside>
@@ -24,7 +25,8 @@
     <div class="ab">@yield('body')</div>
   </div>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
+<script>window.FLASH=@json(session('ok'))</script>
 <script src="{{ asset('js/tiketin.js') }}"></script>
 </body>
 </html>

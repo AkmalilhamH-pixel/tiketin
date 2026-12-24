@@ -14,24 +14,39 @@ class BuyController extends Controller
     /** Tombol "Beli Tiket" / "Masuk Antrean": event biasa langsung kunci kursi, event War masuk antrean. */
     public function join(Request $r, Event $event)
     {
-        $r->validate(['seats' => 'required|array|min:1|max:6', 'seats.*' => 'integer']);
-        $ids = array_values(array_unique(array_map('intval', $r->seats)));
+        $r->validate([
+            'seats' => 'nullable|array|max:6', 'seats.*' => 'integer',
+            'qty' => 'nullable|array', 'qty.*' => 'integer|min:0|max:6',
+        ]);
+        $ids = array_values(array_unique(array_map('intval', $r->input('seats', []))));
+        $qty = array_filter(array_map('intval', $r->input('qty', [])));
+
+        $total = count($ids) + array_sum($qty);
+        if ($total < 1 || $total > 6) {
+            return back()->with('err', 'Pilih 1 sampai 6 tiket per transaksi.');
+        }
+        // kuota hanya boleh untuk kategori tanpa nomor kursi milik event ini
+        abort_unless($event->tiers()->where('kind', 'quota')->whereIn('id', array_keys($qty))->count() === count($qty), 422);
+        $selection = $qty ? ['seats' => $ids, 'qty' => $qty] : $ids;
 
         SeatLocker::release();
         SeatLocker::dropPending($r->user(), $event); // pilih ulang = lepas kunci lama
 
         if (! $event->is_war) {
-            $order = SeatLocker::lock($r->user(), $event, $ids);
+            $order = SeatLocker::lock($r->user(), $event, $selection);
             return $order ? redirect()->route('checkout', $order)
-                          : back()->with('err', 'Kursi baru saja diambil pembeli lain. Silakan pilih kursi lain.');
+                          : back()->with('err', 'Tiket pilihanmu baru saja diambil pembeli lain. Silakan pilih ulang.');
         }
 
         $free = Seat::where('event_id', $event->id)->whereIn('id', $ids)->where('status', 'available')->count();
+        foreach ($qty as $tierId => $n) {
+            if (Seat::where(['tier_id' => $tierId, 'status' => 'available'])->count() < $n) $free = -1;
+        }
         if ($free !== count($ids)) {
             return back()->with('err', 'Ada kursi yang sudah tidak tersedia. Silakan pilih ulang.');
         }
 
-        $entry = DB::transaction(function () use ($r, $event, $ids) {
+        $entry = DB::transaction(function () use ($r, $event, $selection) {
             Event::whereKey($event->id)->lockForUpdate()->first(); // serialisasi nomor antrean
             $number = (QueueEntry::where('event_id', $event->id)->max('number') ?? config('tiketin.queue_offset')) + 1;
             $ahead = config('tiketin.queue_offset') + QueueEntry::where('event_id', $event->id)->where('status', 'waiting')->count();
@@ -39,7 +54,7 @@ class BuyController extends Controller
 
             return QueueEntry::create([
                 'event_id' => $event->id, 'user_id' => $r->user()->id, 'number' => $number,
-                'selection' => $ids, 'ready_at' => now()->addSeconds($wait),
+                'selection' => $selection, 'ready_at' => now()->addSeconds($wait),
             ]);
         });
 

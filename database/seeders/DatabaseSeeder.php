@@ -64,5 +64,8 @@ class DatabaseSeeder extends Seeder
                 Seat::insert($batch);
             }
         }
+
+        // poster, konfigurasi venue, dan area standing/tribun
+        $this->call(VenueSeeder::class);
     }
 }

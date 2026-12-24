@@ -12,33 +12,6 @@ paintTheme();$$('#th').forEach(b=>b.onclick=()=>{const t=document.documentElemen
 $$('[data-exp]').forEach(el=>{const f=()=>{const l=+el.dataset.exp-Date.now();if(l<=0){toast('Waktu pembayaran habis. Kursi dilepas.');setTimeout(()=>location.href=el.dataset.after,1200);return clearInterval(h)}
   el.textContent=`Kursi terkunci ${String(Math.floor(l/60000)).padStart(2,'0')}:${String(Math.floor(l%60000/1000)).padStart(2,'0')}`;el.classList.toggle('low',l<120000)};f();const h=setInterval(f,1000)});
 
-/* pratinjau pandangan dari kursi: menyesuaikan baris (jarak) dan posisi kiri/kanan (sudut) */
-const ZD=['Barisan terdepan, panggung mengisi hampir seluruh pandangan.','Pandangan lurus dan lega ke panggung. Ekspresi pemain masih terlihat jelas.','Panggung terlihat utuh dan tata suara paling seimbang.','Pandangan menyeluruh dari kejauhan, cocok untuk menikmati tata cahaya.'];
-const stageView=(g,f)=>{const s=1-.68*g/11,w=420*s+60,h=130*s+30,cx=300-f*110*(.4+.6*s),x=cx-w/2,yb=238-g*2,hl=h*(1-f*.16),hr=h*(1+f*.16),ht=a=>hl+(hr-hl)*a,sx=a=>x+w*a,top=yb-Math.max(hl,hr);
- const heads=g<2?'':Array.from({length:Math.min(12,g+3)},(_,i)=>`<circle cx="${(i*53+g*37)%620-10}" cy="${275-(i%3)*9}" r="${14+g*1.4}" fill="#0a0612"/>`).join('');
- return `<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pratinjau pandangan dari kursi"><defs><linearGradient id="svg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150d26"/><stop offset="1" stop-color="#3d2a58"/></linearGradient></defs><rect width="600" height="340" fill="url(#svg)"/>
- ${[.25,.5,.75].map(a=>`<polygon points="${sx(a)},0 ${sx(a)-30-g*3},${top+6} ${sx(a)+30+g*3},${top+6}" fill="#d6c2ff" opacity=".13"/>`).join('')}
- <polygon points="${x},${yb-hl} ${x+w},${yb-hr} ${x+w},${yb} ${x},${yb}" fill="#6b5683"/>
- <polygon points="${sx(.08)},${yb-ht(.08)*.9} ${sx(.92)},${yb-ht(.92)*.9} ${sx(.92)},${yb-ht(.92)*.38} ${sx(.08)},${yb-ht(.08)*.38}" fill="#9d83c4" opacity=".85"/>
- ${[.3,.5,.7].map(a=>`<circle cx="${sx(a)}" cy="${yb-ht(a)*.17}" r="${4+s*8}" fill="#f1d9a7"/>`).join('')}<rect x="0" y="${yb}" width="600" height="340" fill="#0f0a1a" opacity=".55"/>${heads}</svg>`};
-
-/* denah kursi di halaman event */
-if($('#pv')){
- const sel=new Map(),show=b=>{const g=+b.dataset.g,n=+b.dataset.n,c=+b.dataset.cols,f=(n-1)/(c-1)*2-1,pos=f<-.35?'kiri':f>.35?'kanan':'tengah';
-  $('#sv').innerHTML=stageView(g,f);$('#sd').textContent=`Kursi ${b.dataset.label} • baris ${b.dataset.label[0]} • posisi ${pos} • sekitar ${Math.round(4+g*1.6)} m dari panggung. ${g>=2?'Kemungkinan ada kepala penonton di barisan depan. ':''}${ZD[+b.dataset.z]}`};
- const upd=()=>{let tot=0,per={};sel.forEach(v=>{tot+=v.price;per[v.tier]=(per[v.tier]||0)+1});
-  $$('.tier[data-tier]').forEach(t=>{const c=$('.cnt',t),n=per[t.dataset.tier]||0;t.classList.toggle('sel',n>0);if(c)c.textContent=n?`${n} kursi`:'Pilih kursi'});
-  $('#sl').textContent=sel.size?[...sel.values()].map(v=>v.label).join(', '):'Belum ada kursi dipilih';$('#st').textContent=rp(tot);
-  const buy=$('#buy');if(buy)buy.disabled=!sel.size;$('#inputs').innerHTML=[...sel.keys()].map(id=>`<input type="hidden" name="seats[]" value="${id}">`).join('');
-  $('#picked').innerHTML=sel.size?`Kursi dipilih: <b>${[...sel.values()].map(v=>v.label).join(', ')}</b>`:'Pilih hingga 6 kursi per transaksi.'};
- $('#sv').innerHTML=stageView(3,0);
- $$('.seat').forEach(b=>{b.onmouseenter=b.onfocus=()=>show(b);b.onclick=()=>{show(b);
-  if(b.matches('.taken,.held'))return toast(`Kursi ${b.dataset.label} sudah tidak tersedia.`);
-  if(sel.has(b.dataset.id)){sel.delete(b.dataset.id);b.classList.remove('sel')}
-  else{if(sel.size>=6)return toast('Maksimal 6 kursi per transaksi.');sel.set(b.dataset.id,{label:b.dataset.label,price:+b.dataset.price,tier:b.dataset.tier});b.classList.add('sel')}upd()}});
- $$('.tier:not(.off)').forEach(t=>t.onclick=()=>{const b=$(`.seat[data-z="${t.dataset.z}"]`);if(b){show(b);b.scrollIntoView({block:'center',behavior:'smooth'})}});
- upd()}
-
 /* antrean War Tiket: tanya server tiap 2 detik */
 const Q=$('#queue');if(Q){let first=null;const tick=async()=>{const r=await fetch(Q.dataset.url,{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();
   if(d.state==='waiting'){first??=d.ahead;$('#qa').textContent=d.ahead.toLocaleString('id-ID');$('#qe').textContent=`± ${Math.floor(d.wait/60)} mnt ${d.wait%60} dtk`;$('#qb').style.width=Math.min(100,100-d.ahead/first*100)+'%'}

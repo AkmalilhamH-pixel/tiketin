@@ -1,0 +1,7 @@
+<?php $__currentLoopData = $order->seats->groupBy('tier_id'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+  <div class="ln"><span>Tiket <?php echo e($group->first()->tier->name); ?> (<?php echo e($group->count()); ?>x <?php echo 'Rp '.number_format($group->first()->tier->price, 0, ',', '.'); ?>)<br><small><?php echo e($group->first()->isQuota() ? 'Tanpa nomor kursi' : 'Kursi '.$group->pluck('label')->join(', ')); ?></small></span><span><?php echo 'Rp '.number_format($group->count() * $group->first()->tier->price, 0, ',', '.'); ?></span></div>
+<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+<div class="ln"><span>Subtotal Tiket</span><span><?php echo 'Rp '.number_format($order->subtotal, 0, ',', '.'); ?></span></div>
+<div class="ln"><span>Biaya Layanan Platform</span><span><?php echo 'Rp '.number_format($order->fee, 0, ',', '.'); ?></span></div>
+<div class="ln t"><span>Total Pembayaran</span><b><?php echo 'Rp '.number_format($order->total, 0, ',', '.'); ?></b></div>
+<?php /**PATH /Users/rismasafina/Downloads/tiketin 2/resources/views/partials/lines.blade.php ENDPATH**/ ?>

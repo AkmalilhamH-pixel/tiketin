@@ -5,7 +5,7 @@
   <div class="crumb"><a href="{{ route('home') }}">Beranda</a> / <a href="{{ route('explore', ['c' => $event->category]) }}">{{ $event->category }}</a> / {{ $event->title }}</div>
   <div class="dl">
     <div class="d">
-      <div class="poster ph">{{ $event->icon }}</div>
+      @include('partials.poster', ['e' => $event, 'class' => 'pimg poster', 'lazy' => 'eager'])
       <div style="margin-top:24px"><span class="chip">{{ $event->category }}</span></div>
       <h1 style="font-size:32px;margin:12px 0">{{ $event->title }}</h1>
       <div class="info">
@@ -15,57 +15,53 @@
       <div class="row"><span class="av l" style="background:var(--tint);color:var(--pri)">{{ strtoupper(substr($event->organizer, 0, 2)) }}</span>
         <div><span class="mut sm">Diselenggarakan oleh</span><br><b>{{ $event->organizer }}</b> <span class="pri sm">• Penyelenggara Terverifikasi</span></div></div>
 
-      {{-- ===== DENAH KURSI + PRATINJAU VIEW ===== --}}
-      <section class="card pv" id="pv">
-        <div class="row"><h3 style="font-size:18px">Pilih Kursi & Pratinjau View</h3><span class="sp"></span><span class="chip">Lihat sebelum membeli</span></div>
-        @if ($mine)
-          <div class="war"><b>⏱</b><div>Kamu sedang menahan kursi <b>{{ $mine->seats->pluck('label')->join(', ') }}</b>. <a href="{{ route('checkout', $mine) }}" style="text-decoration:underline;font-weight:600">Lanjutkan pembayaran</a></div></div>
-        @endif
-        <div class="pvview"><div id="sv"></div><p class="mut" style="margin-top:10px" id="sd">Arahkan kursor atau ketuk kursi untuk melihat pandangan dari posisi itu.</p></div>
-        <div class="seatmap">
-          <div class="stagebar">PANGGUNG</div>
-          @foreach ($event->tiers->sortBy('zone') as $t)
-            <div class="zl"><span>{{ $t->name }}</span><span>@rp($t->price)</span></div>
-            @foreach ($seats->where('tier_id', $t->id)->groupBy('row') as $row => $rs)
-              <div class="sr"><b>{{ $row }}</b>
-                @foreach ($rs as $s)
-                  @php
-                    $st = $s->status === 'sold' ? 'taken'
-                        : ($s->status === 'locked' ? (($mine && $s->order_id === $mine->id) ? 'mine' : 'held') : 'free');
-                  @endphp
-                  <button type="button" class="seat {{ $st }} {{ $loop->iteration === intdiv($s->cols, 2) ? 'gap' : '' }}"
-                    data-id="{{ $s->id }}" data-label="{{ $s->label }}" data-tier="{{ $t->id }}" data-z="{{ $t->zone }}"
-                    data-g="{{ $s->g }}" data-n="{{ $s->number }}" data-cols="{{ $s->cols }}" data-price="{{ $t->price }}"
-                    aria-label="Kursi {{ $s->label }}, {{ ['free' => 'tersedia', 'taken' => 'terjual', 'held' => 'sedang ditahan', 'mine' => 'ditahan untukmu'][$st] }}">{{ $s->number }}</button>
-                @endforeach
-              </div>
-            @endforeach
-          @endforeach
-          <div class="leg"><span><i style="background:var(--card)"></i>Tersedia</span><span><i style="background:var(--pri)"></i>Dipilih</span><span><i style="background:var(--wabg)"></i>Ditahan pembeli lain</span><span><i style="background:var(--gr)"></i>Terjual</span><span><i style="background:var(--okbg);border-color:var(--ok)"></i>Ditahan untukmu</span></div>
-          <p class="sm" id="picked" style="margin-top:10px"></p>
-        </div>
-      </section>
+      {{-- ===== VIEW PANGGUNG & PEMILIHAN KURSI ===== --}}
+      @if ($mine)
+        <div class="war"><b>⏱</b><div>Kamu sedang menahan <b>{{ $mine->load('seats')->seat_summary }}</b>. <a href="{{ route('checkout', $mine) }}" style="text-decoration:underline;font-weight:600">Lanjutkan pembayaran</a></div></div>
+      @endif
+      @if ($event->has_stage)
+        <button type="button" class="btn p" id="openview" aria-expanded="false" aria-controls="pv" style="margin-top:20px">View Panggung</button>
+      @endif
+      @if ($event->has_stage || $event->tiers->where('kind', 'seated')->isNotEmpty())
+        <section class="card pv" id="pv" hidden>
+          <h3 style="font-size:18px">{{ $event->has_stage ? 'Denah Venue & Pratinjau View' : 'Pilih Kursi' }}</h3>
+          <p class="mut sm">Pilih area{{ $event->has_stage ? ' pada denah atau tombol di bawah' : '' }}. Maksimal 6 tiket per transaksi.</p>
+          <div class="vgrid {{ $event->has_stage ? '' : 'one' }}">
+            @if ($event->has_stage)<div id="vmap"></div>@endif
+            <div>
+              <div class="seg" id="vareas"></div>
+              <div id="vinfo" aria-live="polite"></div>
+            </div>
+          </div>
+          <div id="vdetail"></div>
+        </section>
+      @endif
 
       <h3>Deskripsi Event</h3>
       <p>{{ $event->title }} menghadirkan pengalaman terbaik di {{ $event->venue }}. Nikmati rangkaian acara pilihan dengan tata suara dan tata cahaya berstandar profesional.</p>
       <h3>Syarat & Ketentuan</h3>
-      <ul><li>Satu e-tiket berlaku untuk satu orang dan wajib dipindai di pintu masuk utama.</li><li>Wajib menunjukkan kartu identitas resmi yang sesuai dengan nama pemesan.</li><li>Tiket yang sudah dibeli tidak dapat dikembalikan atau ditukar jadwal.</li><li>Kursi yang kamu pilih dikunci {{ config('tiketin.lock_minutes') }} menit setelah menekan tombol beli.</li></ul>
+      <ul><li>Satu e-tiket berlaku untuk satu orang dan wajib dipindai di pintu masuk utama.</li><li>Wajib menunjukkan kartu identitas resmi yang sesuai dengan nama pemesan.</li><li>Tiket yang sudah dibeli tidak dapat dikembalikan atau ditukar jadwal.</li><li>Tiket yang kamu pilih dikunci {{ config('tiketin.lock_minutes') }} menit setelah menekan tombol beli.</li></ul>
     </div>
 
     <aside class="card tiers">
       <div class="row"><h3 style="font-size:20px">Pilih Kategori Tiket</h3><span class="sp"></span><span class="sm" style="font-weight:600">{{ $event->tiers->count() }} Kategori</span></div>
       @if ($event->is_war)
-        <div class="war"><b>⚡</b><div><b>Mode War Tiket aktif.</b> Kamu akan masuk antrean dengan nomor urut dan estimasi waktu. Setelah giliranmu tiba, kursi dikunci {{ config('tiketin.lock_minutes') }} menit untuk pembayaran.</div></div>
+        <div class="war"><b>⚡</b><div><b>Mode War Tiket aktif.</b> Kamu akan masuk antrean dengan nomor urut dan estimasi waktu. Setelah giliranmu tiba, tiket dikunci {{ config('tiketin.lock_minutes') }} menit untuk pembayaran.</div></div>
       @endif
       @foreach ($event->tiers->sortBy('price') as $t)
-        @php $left = $seats->where('tier_id', $t->id)->where('status', 'available')->count(); @endphp
-        <div class="tier {{ $left ? '' : 'off' }}" data-tier="{{ $t->id }}" data-z="{{ $t->zone }}">
-          <div style="flex:1"><div class="n">{{ $t->name }} @unless($left)<span class="badge">Habis</span>@endunless</div>
-            <div class="mut sm">{{ $left ? "Tersedia $left kursi • {$t->note}" : "{$t->note} • 0 tersisa" }}</div><b>@rp($t->price)</b></div>
-          @if ($left)<span class="badge cnt">Pilih kursi</span>@endif
+        <div class="tier {{ $t->left ? '' : 'off' }}" data-tier="{{ $t->id }}">
+          <div style="flex:1"><div class="n">{{ $t->name }} @unless($t->left)<span class="badge">Habis</span>@endunless</div>
+            <div class="mut sm">Tersedia {{ number_format($t->left, 0, ',', '.') }} dari {{ number_format($t->total, 0, ',', '.') }} • {{ $t->note }}</div><b>@rp($t->price)</b></div>
+          @if ($t->left)
+            @if ($t->isQuota())
+              <div class="qty" data-qty="{{ $t->id }}"><button type="button" data-d="-1" aria-label="Kurangi tiket {{ $t->name }}">−</button><b>0</b><button type="button" data-d="1" aria-label="Tambah tiket {{ $t->name }}">+</button></div>
+            @else
+              <button type="button" class="badge cnt">Pilih kursi</button>
+            @endif
+          @endif
         </div>
       @endforeach
-      <div class="sumrow"><span class="mut" id="sl">Belum ada kursi dipilih</span><b class="big" id="st">Rp 0</b></div>
+      <div class="sumrow"><span class="mut" id="sl">Belum ada tiket dipilih</span><b class="big" id="st">Rp 0</b></div>
       <form id="buyform" method="POST" action="{{ route('buy', $event) }}">@csrf<div id="inputs"></div></form>
       @auth
         <button class="btn p w" id="buy" form="buyform" style="margin-top:16px" disabled>{{ $event->is_war ? 'Masuk Antrean War Tiket' : 'Beli Tiket' }}</button>
@@ -78,3 +74,7 @@
   <div class="grid">@foreach ($related as $e) @include('partials.card', ['e' => $e]) @endforeach</div>
 </div>
 @endsection
+@push('js')
+<script>window.VENUE=@json($venue)</script>
+<script src="{{ asset('js/venue.js') }}"></script>
+@endpush

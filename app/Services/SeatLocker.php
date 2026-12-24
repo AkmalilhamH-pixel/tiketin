@@ -35,17 +35,31 @@ class SeatLocker
         }
     }
 
-    /** Kunci kursi untuk user. Mengembalikan Order, atau null jika ada kursi yang sudah diambil. */
-    public static function lock(User $user, Event $event, array $seatIds): ?Order
+    /**
+     * Kunci tiket untuk user. Mengembalikan Order, atau null jika stok sudah tidak cukup.
+     * $selection: daftar id kursi, atau ['seats' => [id..], 'qty' => [tier_id => jumlah]].
+     */
+    public static function lock(User $user, Event $event, array $selection): ?Order
     {
         self::release();
 
-        return DB::transaction(function () use ($user, $event, $seatIds) {
+        $seatIds = isset($selection['qty']) ? ($selection['seats'] ?? []) : $selection;
+        $qty = $selection['qty'] ?? [];
+
+        return DB::transaction(function () use ($user, $event, $seatIds, $qty) {
             $seats = Seat::with('tier')->where('event_id', $event->id)
                 ->whereIn('id', $seatIds)->lockForUpdate()->get();
 
             if ($seats->count() !== count(array_unique($seatIds)) || $seats->contains(fn ($s) => $s->status !== 'available')) {
                 return null;
+            }
+
+            // tiket kuota: sistem yang mengambilkan unit kosong, di dalam transaksi yang sama
+            foreach ($qty as $tierId => $n) {
+                $units = Seat::with('tier')->where(['event_id' => $event->id, 'tier_id' => $tierId, 'status' => 'available'])
+                    ->orderBy('id')->limit($n)->lockForUpdate()->get();
+                if ($units->count() < $n) return null;
+                $seats = $seats->concat($units);
             }
 
             $subtotal = $seats->sum(fn ($s) => $s->tier->price);

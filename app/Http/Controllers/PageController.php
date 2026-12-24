@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Order;
+use App\Models\Tier;
 use App\Services\SeatLocker;
 use Illuminate\Http\Request;
 
@@ -42,6 +43,21 @@ class PageController extends Controller
         ]);
     }
 
+    /** Denah kursi satu section, dimuat saat dibutuhkan (venue besar punya ribuan kursi). */
+    public function seats(Request $r, Event $event, Tier $tier)
+    {
+        abort_unless($tier->event_id === $event->id && ! $tier->isQuota(), 404);
+        SeatLocker::release();
+
+        $mine = $r->user() ? Order::where(['user_id' => $r->user()->id, 'event_id' => $event->id, 'status' => 'pending'])->pluck('id') : collect();
+
+        return $tier->seats()->where('section', (string) $r->query('section'))->orderBy('row')->orderBy('number')->get()
+            ->map(fn ($s) => [
+                'id' => $s->id, 'row' => $s->row, 'n' => $s->number, 'cols' => $s->cols, 'label' => $s->label,
+                'state' => match ($s->status) { 'available' => 'free', 'sold' => 'taken', default => $mine->contains($s->order_id) ? 'mine' : 'held' },
+            ]);
+    }
+
     public function event(Request $r, Event $event)
     {
         SeatLocker::release();
@@ -49,9 +65,26 @@ class PageController extends Controller
         $mine = $r->user() ? Order::where(['user_id' => $r->user()->id, 'event_id' => $event->id, 'status' => 'pending'])
             ->where('expires_at', '>', now())->first() : null;
 
+        $event->load(['tiers' => fn ($q) => $q->withCount([
+            'seats as total',
+            'seats as left' => fn ($s) => $s->where('status', 'available'),
+        ])]);
+
+        $sections = $event->seats()->select('tier_id', 'section')->distinct()->orderBy('section')->get()->groupBy('tier_id');
+        $layout = config('venue.layouts.'.$event->venue_type);
+
         return view('event', [
-            'event' => $event->load('tiers'),
-            'seats' => $event->seats()->get(),
+            'event' => $event,
+            'venue' => [
+                'layout' => $event->has_stage ? $layout : null,
+                'seatsUrl' => url("/event/{$event->id}/kursi"),
+                'tiers' => $event->tiers->sortBy('zone')->values()->map(fn ($t) => [
+                    'id' => $t->id, 'name' => $t->name, 'price' => $t->price, 'note' => $t->note,
+                    'quota' => $t->isQuota(), 'area' => $t->area, 'left' => $t->left, 'total' => $t->total,
+                    'color' => config('venue.colors.'.$t->area, '#7a6590'),
+                    'sections' => $sections->get($t->id, collect())->pluck('section')->values(),
+                ]),
+            ],
             'mine' => $mine,
             'related' => Event::where('id', '!=', $event->id)->orderByRaw('category = ? desc', [$event->category])->take(4)->get(),
         ]);

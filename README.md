@@ -1,35 +1,58 @@
-# Tiketin - MVP
-Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok 3).
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-# Tiketin
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Deskripsi Produk
-**Tiketin** adalah platform pemesanan tiket konser dan event berbasis web yang dirancang untuk memberikan pengalaman pembelian tiket yang transparan, adil, dan anti-panik bagi penonton. Berbeda dari situs tiket konvensional, Tiketin menghadirkan dua fitur unggulan utama: **Pratinjau View dari Kursi** (memungkinkan calon pembeli melihat gambaran pandangan ke arah panggung dari setiap kategori tribun atau festival sebelum membeli) serta **Mode War Tiket** (sistem antrean transparan lengkap dengan nomor urut, estimasi waktu tunggu, dan penguncian slot tiket selama 10 menit saat proses pembayaran berlangsung). Tujuan utama Tiketin adalah menghilangkan kekhawatiran salah pilih posisi menonton sekaligus menjaga kestabilan dan kenyamanan transaksi saat trafik pembelian sedang tinggi.
+## About Laravel
 
-## Anggota Tim dan Peran
-| Anggota | Peran Scrum | Tugas | Hasil yang Dikerjakan |
-| :--- | :--- | :--- | :--- |
-| Akmal Ilham Hananto | Product Owner | Katalog & Detail Event | Halaman utama, daftar konser, dan informasi kategori tiket |
-| Nauf Al Azhar | Scrum Master | Pratinjau View Kursi | Fitur pratinjau tampilan panggung dari masing-masing kategori kursi/tribun |
-| Risma Safinatun Naja | Developer | Mode War Tiket & Checkout | Sistem antrean nomor urut, *seat lock* 10 menit, dan pembayaran |
-| Herman Maulana | Developer | Manajemen E-Ticket | Halaman riwayat pesanan, status transaksi, dan penerbitan e-ticket |
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## Sprint Goal
-Membangun aplikasi web **Tiketin** dengan fitur pratinjau *view* panggung dari kategori kursi dan sistem **Mode War Tiket** (antrean transparan serta penguncian kursi 10 menit) sehingga pembeli dapat memilih posisi terbaik dan menyelesaikan transaksi tanpa perebutan slot.
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-## Sprint Backlog (Trello)
-Papan kerja tim dapat diakses melalui tautan berikut:  
-https://trello.com/b/y012iz5P
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Definition of Done (DoD)
-- Kode fitur sudah digabung (*merge*) ke branch utama (`main`) tanpa konflik atau error.
-- Tampilan dan alur fitur sudah sesuai dengan prototipe Figma Pertemuan 10.
-- Fitur sudah diuji coba di peramban (*browser*) desktop maupun tampilan ponsel dan berjalan normal (termasuk tampilan pratinjau *view* per kategori, hitung mundur penguncian tiket 10 menit, kalkulasi harga, dan penerbitan e-ticket).
-- Tidak ada kunci API (*API key*), kata sandi, atau data sensitif yang ikut ter-upload ke repositori.
-- Product Owner sudah memeriksa dan menyetujui hasil fitur sebelum kartu dipindahkan ke kolom **Done**.
+## Learning Laravel
 
-link figma :
-https://www.figma.com/design/mlROiqEA9BwKkNFlBNNoJN/Untitled?node-id=0-1&t=EywNX7ySODQTN2CR-1
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-link drive :
-https://drive.google.com/drive/folders/1A5ZYT8Hpp67T_DGZx32wdM_oKOKrGIGW
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
+```
+
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

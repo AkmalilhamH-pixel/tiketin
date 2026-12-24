@@ -15,6 +15,7 @@
   <nav class="nav">
     <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Beranda</a>
     <a href="{{ route('explore') }}" class="{{ request()->routeIs('explore') ? 'on' : '' }}">Jelajahi Event</a>
+    <a href="{{ route('partnership') }}" class="{{ request()->routeIs('partnership') ? 'on' : '' }}">Kerjasama dengan Kami</a>
   </nav>
   <form class="search" action="{{ route('explore') }}"><input name="q" value="{{ request('q') }}" placeholder="Cari event yang ingin kamu kunjungi" aria-label="Cari event"></form>
   <div class="row" style="margin-left:auto">
@@ -32,7 +33,7 @@
 <footer><div class="wrap">
   <div class="cols">
     <div><a class="logo" href="{{ route('home') }}"><i>▤</i>TIKETIN</a><p class="mut" style="margin-top:12px;max-width:340px">Platform penemuan dan pembelian tiket event resmi di Indonesia untuk konser, festival, seminar, workshop, pameran, dan talkshow.</p></div>
-    <div><h4>About Us</h4><ul><li>Tentang TIKETIN</li><li>Untuk Penyelenggara</li><li>Karier</li></ul></div>
+    <div><h4>About Us</h4><ul><li>Tentang TIKETIN</li><li><a href="{{ route('partnership') }}">Kerjasama dengan Kami</a></li><li>Karier</li></ul></div>
     <div><h4>Bantuan</h4><ul><li>Pusat Bantuan & FAQ</li><li>Cara Pembelian Tiket</li><li>Syarat & Ketentuan</li></ul></div>
     <div><h4>Kontak</h4><ul><li>halo@tiketin.id</li><li>+62 21 5088 1234</li></ul></div>
   </div>
