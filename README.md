@@ -1,67 +1,37 @@
+# Tiketin - MVP
+Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok 3).
+
 # Tiketin
 
-Tiketin adalah platform penyedia tiket event yang memudahkan pengguna mencari informasi dan membeli tiket berbagai acara, seperti konser, seminar, dan festival. Tiketin dirancang dengan tampilan modern bernuansa ungu dan alur pemesanan yang sederhana agar pengguna lebih mudah mendapatkan tiket event.
+## Deskripsi Produk
+**Tiketin** adalah platform pemesanan tiket konser dan event berbasis web yang dirancang untuk memberikan pengalaman pembelian tiket yang transparan, adil, dan anti-panik bagi penonton. Berbeda dari situs tiket konvensional, Tiketin menghadirkan dua fitur unggulan utama: **Pratinjau View dari Kursi** (memungkinkan calon pembeli melihat gambaran pandangan ke arah panggung dari setiap kategori tribun atau festival sebelum membeli) serta **Mode War Tiket** (sistem antrean transparan lengkap dengan nomor urut, estimasi waktu tunggu, dan penguncian slot tiket selama 10 menit saat proses pembayaran berlangsung). Tujuan utama Tiketin adalah menghilangkan kekhawatiran salah pilih posisi menonton sekaligus menjaga kestabilan dan kenyamanan transaksi saat trafik pembelian sedang tinggi.
 
-## Fitur Utama
+## Anggota Tim dan Peran
+| Anggota | Peran Scrum | Tugas | Hasil yang Dikerjakan |
+| :--- | :--- | :--- | :--- |
+| Akmal Ilham Hananto | Product Owner | Katalog & Detail Event | Halaman utama, daftar konser, dan informasi kategori tiket |
+| Nauf Al Azhar | Scrum Master | Pratinjau View Kursi | Fitur pratinjau tampilan panggung dari masing-masing kategori kursi/tribun |
+| Risma Safinatun Naja | Developer | Mode War Tiket & Checkout | Sistem antrean nomor urut, *seat lock* 10 menit, dan pembayaran |
+| Herman Maulana | Developer | Manajemen E-Ticket | Halaman riwayat pesanan, status transaksi, dan penerbitan e-ticket |
 
-- **Beranda Event** — menampilkan daftar event yang tersedia.
-- **Kategori Event** — membantu pengguna menemukan event berdasarkan jenis acara, seperti konser, seminar, dan festival.
-- **Detail Event** — menampilkan informasi event, termasuk tanggal, lokasi, harga tiket, poster, dan deskripsi acara.
-- **Pemesanan Tiket** — menyediakan alur pemesanan tiket melalui aplikasi.
-- **Poster Event** — membantu pengguna mengenali acara melalui tampilan poster.
-- **Pilihan Area atau Tempat** — menampilkan gambaran area/posisi untuk event tertentu yang menyediakan pengaturan tempat, seperti konser.
-- **Patungan Tiket** — memungkinkan pengguna membagikan tautan kepada teman untuk ikut membayar tiket. Tiket diterbitkan setelah pembayaran terkumpul sepenuhnya.
-- **Pencegahan Calo** — menerapkan alur pembelian yang lebih terarah agar proses mendapatkan tiket dilakukan melalui platform.
+## Sprint Goal
+Membangun aplikasi web **Tiketin** dengan fitur pratinjau *view* panggung dari kategori kursi dan sistem **Mode War Tiket** (antrean transparan serta penguncian kursi 10 menit) sehingga pembeli dapat memilih posisi terbaik dan menyelesaikan transaksi tanpa perebutan slot.
 
-## Teknologi
+## Sprint Backlog (Trello)
+Papan kerja tim dapat diakses melalui tautan berikut:  
+https://trello.com/b/y012iz5P
 
-- **Flutter** — framework untuk membangun antarmuka aplikasi.
-- **Dart** — bahasa pemrograman yang digunakan dalam pengembangan.
-- **Flutter Web** — target aplikasi agar dapat dijalankan melalui browser.
+## Definition of Done (DoD)
+- Kode fitur sudah digabung (*merge*) ke branch utama (`main`) tanpa konflik atau error.
+- Tampilan dan alur fitur sudah sesuai dengan prototipe Figma Pertemuan 10.
+- Fitur sudah diuji coba di peramban (*browser*) desktop maupun tampilan ponsel dan berjalan normal (termasuk tampilan pratinjau *view* per kategori, hitung mundur penguncian tiket 10 menit, kalkulasi harga, dan penerbitan e-ticket).
+- Tidak ada kunci API (*API key*), kata sandi, atau data sensitif yang ikut ter-upload ke repositori.
+- Product Owner sudah memeriksa dan menyetujui hasil fitur sebelum kartu dipindahkan ke kolom **Done**.
 
-## Menjalankan Project
+https://trello.com/invite/b/6b0fcec8f33a281f3bea6d3e/ATTI555272498c3a1201cf9ba4bc583eb31392AFDC41/tiketin
 
-Pastikan Flutter sudah terpasang dan dapat digunakan melalui terminal.
+link figma :
+https://www.figma.com/design/mlROiqEA9BwKkNFlBNNoJN/Untitled?node-id=0-1&t=EywNX7ySODQTN2CR-1
 
-1. Clone repository ini atau buka folder project Tiketin.
-2. Masuk ke direktori project:
-
-   ```bash
-   cd nama-folder-project
-   ```
-
-3. Unduh dependensi:
-
-   ```bash
-   flutter pub get
-   ```
-
-4. Jalankan aplikasi melalui web server:
-
-   ```bash
-   flutter run -d web-server
-   ```
-
-5. Buka alamat lokal yang ditampilkan pada terminal di browser.
-
-## Struktur Informasi Event
-
-Data event menggunakan informasi utama berikut:
-
-| Field | Keterangan |
-| --- | --- |
-| `name` | Nama event |
-| `category` | Kategori event |
-| `date` | Tanggal pelaksanaan |
-| `location` | Lokasi event |
-| `price` | Harga tiket |
-| `image` | Gambar atau poster event |
-| `description` | Deskripsi event |
-
-## Tujuan Pengembangan
-
-Tiketin dikembangkan sebagai platform pemesanan tiket event yang praktis dan mudah digunakan. Selain menyediakan informasi acara dan pemesanan tiket, Tiketin juga menghadirkan fitur Patungan Tiket sebagai fitur pembeda agar pengguna dapat membeli tiket bersama teman dengan lebih mudah.
-
-## Catatan
-
-Project ini merupakan project pengembangan aplikasi Tiketin. Informasi dan fitur yang tersedia dapat disesuaikan kembali dengan proses pengembangan aplikasi.
+link drive :
+https://drive.google.com/drive/folders/1A5ZYT8Hpp67T_DGZx32wdM_oKOKrGIGW
