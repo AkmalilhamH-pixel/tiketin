@@ -1,8 +1,6 @@
 # Tiketin - MVP
 Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok 3).
 
-# Tiketin
-
 ## Deskripsi Produk
 Tiketin adalah platform pemesanan tiket konser dan event berbasis web yang dirancang untuk memberikan pengalaman pembelian tiket yang transparan, adil, dan anti-panik bagi penonton.
 
