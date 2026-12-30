@@ -1,5 +1,5 @@
 # Tiketin - MVP
-Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok 3).
+Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok tiga).
 
 # Tiketin
 
