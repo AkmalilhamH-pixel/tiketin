@@ -35,3 +35,6 @@ https://www.figma.com/design/mlROiqEA9BwKkNFlBNNoJN/Untitled?node-id=0-1&t=EywNX
 
 link drive :
 https://drive.google.com/drive/folders/1A5ZYT8Hpp67T_DGZx32wdM_oKOKrGIGW
+
+link yt :
+https://youtu.be/sdEFXMIQR94?is=eNFN8RhPtB1UCG29
