@@ -4,7 +4,13 @@ Aplikasi pemesanan tiket event (Tugas Technopreneurship - Kelompok 3).
 # Tiketin
 
 ## Deskripsi Produk
-**Tiketin** adalah platform pemesanan tiket konser dan event berbasis web yang dirancang untuk memberikan pengalaman pembelian tiket yang transparan, adil, dan anti-panik bagi penonton. Berbeda dari situs tiket konvensional, Tiketin menghadirkan dua fitur unggulan utama: **Pratinjau View dari Kursi** (memungkinkan calon pembeli melihat gambaran pandangan ke arah panggung dari setiap kategori tribun atau festival sebelum membeli) serta **Mode War Tiket** (sistem antrean transparan lengkap dengan nomor urut, estimasi waktu tunggu, dan penguncian slot tiket selama 10 menit saat proses pembayaran berlangsung). Tujuan utama Tiketin adalah menghilangkan kekhawatiran salah pilih posisi menonton sekaligus menjaga kestabilan dan kenyamanan transaksi saat trafik pembelian sedang tinggi.
+Tiketin adalah platform pemesanan tiket konser dan event berbasis web yang dirancang untuk memberikan pengalaman pembelian tiket yang transparan, adil, dan anti-panik bagi penonton.
+
+Berbeda dari situs tiket konvensional, Tiketin menghadirkan dua fitur unggulan utama: Pratinjau View dari Kursi—yang memungkinkan calon pembeli melihat gambaran pandangan ke arah panggung dari setiap kategori tribun atau festival sebelum membeli—serta Mode War Tiket, yakni sistem antrean transparan lengkap dengan nomor urut, estimasi waktu tunggu, dan penguncian slot tiket selama 10 menit saat proses pembayaran berlangsung.
+
+Selain itu, Tiketin dilengkapi dengan sistem proteksi anti-bot dan verifikasi satu akun per identitas guna meminimalkan praktik percaloan (scalper), serta rincian biaya transparan sejak awal tanpa biaya tersembunyi saat checkout. Pengguna juga dapat memanfaatkan fitur pengingat jadwal penjualan (drop alert) dan e-tiket berbasis QR dinamis untuk mempercepat proses validasi saat memasuki venue.
+
+Tujuan utama Tiketin adalah menghilangkan kekhawatiran salah pilih posisi menonton sekaligus menjaga kestabilan, keadilan, dan kenyamanan transaksi saat trafik pembelian sedang tinggi.
 
 ## Anggota Tim dan Peran
 | Anggota | Peran Scrum | Tugas | Hasil yang Dikerjakan |
