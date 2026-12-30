@@ -35,3 +35,9 @@ https://www.figma.com/design/mlROiqEA9BwKkNFlBNNoJN/Untitled?node-id=0-1&t=EywNX
 
 link drive :
 https://drive.google.com/drive/folders/1A5ZYT8Hpp67T_DGZx32wdM_oKOKrGIGW
+
+
+
+Selamat datang di platform pemesanan tiket generasi terbaru yang dirancang khusus untuk menghadirkan pengalaman berburu tiket konser, pertandingan olahraga, hingga acara eksklusif lainnya secara lebih aman, transparan, dan bebas dari rasa cemas. Melalui antarmuka yang intuitif dan responsif, kami menawarkan kebebasan penuh bagi Anda untuk menjelajahi tata letak lokasi acara secara langsung menggunakan fitur **Interactive Seat View**. Fitur ini memungkinkan Anda melihat visualisasi denah serta sudut pandang panggung atau arena dari setiap nomor kursi yang tersedia secara detail sebelum menentukan pilihan, sehingga Anda dapat memastikan kenyamanan dan posisi terbaik sesuai preferensi serta anggaran tanpa perlu menebak-nebak lokasi duduk Anda.
+
+Memahami tingginya antusiasme dan persaingan sengit saat penjualan tiket acara besar dibuka, platform kami juga dilengkapi dengan teknologi unggulan **Mode War Tiket**. Fitur ini bekerja dengan sistem penguncian otomatis (*ticket locking*) yang akan langsung mengamankan kursi pilihan Anda ke dalam keranjang belanja begitu tombol pemesanan diklik, memberikan Anda batas waktu khusus yang aman untuk menyelesaikan proses verifikasi data dan pembayaran tanpa risiko tiket direbut oleh pengguna lain. Didukung oleh infrastruktur server berkecepatan tinggi yang mampu menangani lonjakan trafik ekstrem, sistem kami menghilangkan drama *error*, *loading* lambat, atau tiket yang tiba-tiba hilang di tengah proses transaksi. Kini, mendapatkan tiket impian Anda bukan lagi sekadar soal keberuntungan atau kecepatan jari, melainkan tentang pengalaman pemesanan yang terstruktur, adil, dan sepenuhnya terkendali dari awal hingga e-tiket resmi mendarat di tangan Anda.
